@@ -1,6 +1,6 @@
 ---
 title: Another Sample
-summary: A second placeholder so you can see the row fill up.
+summary: A second placeholder.
 status: released
 link: https://itch.io
 linkLabel: Play on itch.io

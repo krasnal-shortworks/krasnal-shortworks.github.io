@@ -9,7 +9,7 @@ const toGame = (g) => ({ href: `/games/${g.id}/`, title: g.data.title, sub: g.da
 const toPost = (p) => ({ href: `/blog/${p.id}/`, title: p.data.title, sub: p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), cover: p.data.cover });
 ---
 <Base>
-  <h1>Short games, big works</h1>
+  <h1>Short games, bigger works</h1>
   <p class="prose">We're a team of college students making games and writing about how we make them. Pick a game below to get started.</p>
   <br />
   <Row title="Our games" items={games.map(toGame)} />
