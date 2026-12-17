@@ -10,6 +10,7 @@ const games = defineCollection({
     cover: z.string().optional(),      // e.g. /covers/my-game.png
     link: z.string().url().optional(), // itch.io / Steam page
     linkLabel: z.string().default('Play it'),
+    platforms: z.array(z.enum(['PC', 'Web', 'Android'])).default([]),
   }),
 });
 

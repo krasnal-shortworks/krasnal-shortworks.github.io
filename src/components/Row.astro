@@ -8,8 +8,8 @@ const { title, items } = Astro.props;
       {items.map((i) => (
         <li><a class="card" href={i.href}>
           <div class="cover">{i.cover ? <img src={i.cover} alt="" loading="lazy" /> : <span>{i.title}</span>}</div>
-          <div class="meta"><strong>{i.title}</strong><span>{i.sub}</span></div>
-        </a></li>
+          <div class="meta"><strong>{i.title}</strong><span>{i.sub}</span>{i.extra && <span>{i.extra}</span>}</div>
+          </a></li>
       ))}
     </ul>
   </section>

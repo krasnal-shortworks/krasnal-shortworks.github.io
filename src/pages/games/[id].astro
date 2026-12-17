@@ -14,7 +14,10 @@ const posts = (await getCollection('posts')).filter((p) => p.data.game === game.
     <div class="card"><div class="cover">{game.data.cover ? <img src={game.data.cover} alt={`${game.data.title} cover art`} /> : <span>{game.data.title}</span>}</div></div>
     <div>
       <h1>{game.data.title}</h1>
-      <p><span class="tag">{game.data.status}</span></p>
+      <p class="tags">
+        <span class="tag">{game.data.status}</span>
+        {game.data.platforms.map((p) => <span class="tag platform">{p}</span>)}
+      </p>
       <p class="prose">{game.data.summary}</p>
       {game.data.link && <p><a class="btn" href={game.data.link}>{game.data.linkLabel}</a></p>}
       <div class="prose"><Content /></div>

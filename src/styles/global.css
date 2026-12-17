@@ -95,3 +95,6 @@ details.a11y summary { cursor: pointer; border: var(--line); background: var(--s
 @supports not selector(::-webkit-scrollbar) {
   .row { scrollbar-color: var(--red) var(--paper); }
 }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag.platform { background: var(--paper); }
