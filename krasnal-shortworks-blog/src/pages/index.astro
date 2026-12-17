@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Row from '../components/Row.astro';
+
+const games = await getCollection('games');
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+const toGame = (g) => ({ href: `/games/${g.id}/`, title: g.data.title, sub: g.data.status, cover: g.data.cover });
+const toPost = (p) => ({ href: `/blog/${p.id}/`, title: p.data.title, sub: p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), cover: p.data.cover });
+---
+<Base>
+  <h1>Small games, made by students.</h1>
+  <p class="prose">We're a team of college students making games and writing about how we make them. Pick something below.</p>
+  <br />
+  <Row title="Our games" items={games.map(toGame)} />
+  <Row title="In development" items={games.filter((g) => g.data.status !== 'released').map(toGame)} />
+  <Row title="Latest from the blog" items={posts.slice(0, 8).map(toPost)} />
+</Base>

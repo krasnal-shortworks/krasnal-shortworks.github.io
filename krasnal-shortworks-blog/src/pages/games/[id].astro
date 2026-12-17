@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { id: game.id }, props: { game } }));
+}
+const { game } = Astro.props;
+const { Content } = await render(game);
+const posts = (await getCollection('posts')).filter((p) => p.data.game === game.id).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={`${game.data.title} | Krasnal Shortworks`}>
+  <div class="split">
+    <div class="card"><div class="cover">{game.data.cover ? <img src={game.data.cover} alt={`${game.data.title} cover art`} /> : <span>{game.data.title}</span>}</div></div>
+    <div>
+      <h1>{game.data.title}</h1>
+      <p><span class="tag">{game.data.status}</span></p>
+      <p class="prose">{game.data.summary}</p>
+      {game.data.link && <p><a class="btn" href={game.data.link}>{game.data.linkLabel}</a></p>}
+      <div class="prose"><Content /></div>
+      {posts.length > 0 && (<>
+        <h2>Devlogs for this game</h2>
+        <ul>{posts.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+      </>)}
+    </div>
+  </div>
+</Base>

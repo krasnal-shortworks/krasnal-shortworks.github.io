@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+const { title = 'Krasnal Shortworks' } = Astro.props;
+const path = Astro.url.pathname;
+const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site"><div class="wrap">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" />Krasnal Shortworks</a>
+      <nav aria-label="Main">
+        {links.map(([name, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
+      </nav>
+    </div></header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site"><div class="wrap">Krasnal Shortworks is an indie studio of college students.</div></footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="About us | Krasnal Shortworks">
+  <h1>About us</h1>
+  <p class="prose">Write a few honest sentences here about who you are, why you make games, and what you care about. Edit this in <code>src/pages/about.astro</code>.</p>
+  <h2>The team</h2>
+  <ul class="team">
+    {team.map((m) => (
+      <li class="card">
+        <div class="cover">{m.data.photo ? <img src={m.data.photo} alt={m.data.name} /> : <span>{m.data.name}</span>}</div>
+        <div class="meta"><strong>{m.data.name}</strong><span>{m.data.role}</span></div>
+      </li>
+    ))}
+  </ul>
+</Base>

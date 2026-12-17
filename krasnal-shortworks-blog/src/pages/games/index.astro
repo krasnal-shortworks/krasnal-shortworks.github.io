@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+const games = await getCollection('games');
+const by = (s) => games.filter((g) => g.data.status === s).map((g) => ({ href: `/games/${g.id}/`, title: g.data.title, sub: g.data.status, cover: g.data.cover }));
+---
+<Base title="Games | Krasnal Shortworks">
+  <h1>Games</h1>
+  <Row title="Released" items={by('released')} />
+  <Row title="In development" items={by('in development')} />
+  <Row title="Prototypes" items={by('prototype')} />
+</Base>

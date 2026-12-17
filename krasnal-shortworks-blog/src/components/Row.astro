@@ -1,0 +1,16 @@
+---
+const { title, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="row-section">
+    <h2>{title}</h2>
+    <ul class="row">
+      {items.map((i) => (
+        <li><a class="card" href={i.href}>
+          <div class="cover">{i.cover ? <img src={i.cover} alt="" loading="lazy" /> : <span>{i.title}</span>}</div>
+          <div class="meta"><strong>{i.title}</strong><span>{i.sub}</span></div>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+)}
