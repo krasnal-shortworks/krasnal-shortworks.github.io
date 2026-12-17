@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title = 'Krasnal Shortworks' } = Astro.props;
 const path = Astro.url.pathname;
-const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/']];
+const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/'], ['Contact us!', '/contact/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -13,7 +13,17 @@ const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/']
     <link rel="icon" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Runs before the page paints, so there is no flash of the wrong theme.
+      try {
+        var s = JSON.parse(localStorage.getItem('prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.font = s.font || 'pixel';
+        d.dataset.size = s.size || '0';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <header class="site"><div class="wrap">
@@ -21,8 +31,44 @@ const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/']
       <nav aria-label="Main">
         {links.map(([name, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
       </nav>
+      <details class="a11y">
+        <summary>Display options</summary>
+        <div class="a11y-panel box">
+          <button type="button" class="opt" id="opt-theme" aria-pressed="false">Dark mode</button>
+          <button type="button" class="opt" id="opt-font" aria-pressed="false">Easy-read font</button>
+          <div class="size-row">
+            <span>Text size</span>
+            <button type="button" class="opt" id="size-down" aria-label="Smaller text">A-</button>
+            <button type="button" class="opt" id="size-up" aria-label="Larger text">A+</button>
+          </div>
+        </div>
+      </details>
     </div></header>
     <main><div class="wrap"><slot /></div></main>
     <footer class="site"><div class="wrap">Krasnal Shortworks is an indie studio of college students.</div></footer>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        function get() { try { return JSON.parse(localStorage.getItem('prefs') || '{}'); } catch (e) { return {}; } }
+        function set(key, value) {
+          var p = get(); p[key] = value;
+          try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+          root.dataset[key] = value;
+          sync();
+        }
+        function sync() {
+          var n = Number(root.dataset.size || 0);
+          document.getElementById('opt-theme').setAttribute('aria-pressed', root.dataset.theme === 'dark');
+          document.getElementById('opt-font').setAttribute('aria-pressed', root.dataset.font === 'readable');
+          document.getElementById('size-down').disabled = n <= 0;
+          document.getElementById('size-up').disabled = n >= 3;
+        }
+        document.getElementById('opt-theme').onclick = function () { set('theme', root.dataset.theme === 'dark' ? 'light' : 'dark'); };
+        document.getElementById('opt-font').onclick = function () { set('font', root.dataset.font === 'readable' ? 'pixel' : 'readable'); };
+        document.getElementById('size-down').onclick = function () { set('size', String(Math.max(0, Number(root.dataset.size) - 1))); };
+        document.getElementById('size-up').onclick = function () { set('size', String(Math.min(3, Number(root.dataset.size) + 1))); };
+        sync();
+      })();
+    </script>
   </body>
 </html>

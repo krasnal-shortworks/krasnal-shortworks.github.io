@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--stone); color: var(--ink);
-  font: 18px/1.55 'Pixelify Sans', ui-monospace, monospace;
+  font: 1.125rem/1.55 'Pixelify Sans', ui-monospace, monospace;
 }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
 h1 { font-size: 2.4rem; } h2 { font-size: 1.6rem; } h3 { font-size: 1.2rem; }
@@ -51,3 +51,47 @@ footer.site { border-top: var(--line); background: var(--paper); padding: 18px 0
 .postlist { list-style: none; padding: 0; display: grid; gap: 18px; }
 @media (max-width: 640px) { .split { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } }
 @media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } .card:hover, .btn:hover { transform: none; } }
+
+/* Display options */
+button { font: inherit; }
+html[data-size="1"] { font-size: 112.5%; }
+html[data-size="2"] { font-size: 125%; }
+html[data-size="3"] { font-size: 150%; }
+html[data-font="readable"] body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+
+html[data-theme="dark"] {
+  --stone: #1d2419;
+  --paper: #2a3326;
+  --ink: #e8ece1;
+  --red: #ff8a7a;
+  --moss: #5f9a52;
+}
+html[data-theme="dark"] .cover { color: #1d2419; }
+html[data-theme="dark"] .btn { color: #1d2419; }
+
+details.a11y { position: relative; }
+details.a11y summary { cursor: pointer; border: var(--line); background: var(--stone); padding: 2px 10px; }
+.a11y-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 10; display: grid; gap: 10px; width: 250px; }
+.size-row { display: flex; align-items: center; gap: 8px; }
+.size-row span { flex: 1; }
+.opt { background: var(--paper); color: var(--ink); border: var(--line); padding: 4px 12px; cursor: pointer; }
+.opt:hover:not(:disabled) { background: var(--stone); }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.opt:disabled { opacity: .4; cursor: default; }
+
+/* Pixel scrollbar for the game rows */
+.row { cursor: grab; padding-bottom: 18px; }
+.row .card { cursor: grab; }
+.row.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.row.dragging .card { cursor: grabbing; }
+
+.row::-webkit-scrollbar { height: 20px; }
+.row::-webkit-scrollbar-track { background: var(--paper); border: var(--line); }
+.row::-webkit-scrollbar-thumb { background: var(--red); border: var(--line); }
+.row::-webkit-scrollbar-thumb:hover { background: var(--moss); }
+.row::-webkit-scrollbar-button { display: none; }
+
+/* Firefox can't draw borders on scrollbars, so it gets plain colors */
+@supports not selector(::-webkit-scrollbar) {
+  .row { scrollbar-color: var(--red) var(--paper); }
+}
