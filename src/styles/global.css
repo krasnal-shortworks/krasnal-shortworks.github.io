@@ -19,8 +19,8 @@ img { image-rendering: pixelated; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .prose { max-width: 62ch; }
-
-header.site { background: var(--paper); border-bottom: var(--line); }
+header{position: sticky;}
+header.site { background: var(--paper); border-bottom: var(--line); position: sticky; top: 0; z-index: 20; }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 700; }
 .brand img { width: 40px; height: 40px; }
@@ -96,5 +96,21 @@ details.a11y summary { cursor: pointer; border: var(--line); background: var(--s
   .row { scrollbar-color: var(--red) var(--paper); }
 }
 
-.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag.platform { background: var(--paper); }
+
+@media (max-width: 640px) {
+  header.site .wrap { flex-wrap: wrap; row-gap: 8px; }
+  .brand { font-size: 1.05rem; }
+  .brand img { width: 32px; height: 32px; }
+  details.a11y summary .long { display: none; }
+  .a11y-panel { width: min(250px, calc(100vw - 40px)); }
+
+  /* Links drop to their own full-width row */
+  header.site nav { order: 3; width: 100%; display: flex; gap: 6px; }
+  header.site nav a { flex: 1; margin: 0; text-align: center; padding: 6px 4px; border-color: var(--ink); background: var(--stone); }
+  header.site nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+}
+@media (min-width: 641px) {
+  header.site { position: sticky; top: 0; z-index: 20; }
+}

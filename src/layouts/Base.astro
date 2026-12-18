@@ -32,7 +32,7 @@ const links = [['Games', '/games/'], ['Blog', '/blog/'], ['About us', '/about/']
         {links.map(([name, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
       </nav>
       <details class="a11y">
-        <summary>Display options</summary>
+        <summary>Display<span class="long"> options</span></summary>
         <div class="a11y-panel box">
           <button type="button" class="opt" id="opt-theme" aria-pressed="false">Dark mode</button>
           <button type="button" class="opt" id="opt-font" aria-pressed="false">Easy-read font</button>
